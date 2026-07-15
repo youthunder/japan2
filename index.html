@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>일본어 2 - はじめまして 인터랙티브 학습</title>
+  <meta name="description" content="고등학교 일본어 2 교과서 2단원 자기소개(はじめまして)를 상호작용 카드, 전화번호 조합기, 캐릭터 프로필 시뮬레이터, 그리고 재미있는 퀴즈와 발음 듣기를 통해 배워보세요.">
+  
+  <!-- Font Imports -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- App Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Premium Header -->
+  <header>
+    <h1><span>🇯🇵</span> はじめまして — 일본어 2</h1>
+    <p>고등학교 일본어 2 • 2단원 자기소개 • 터치하여 말하기 & 듣기</p>
+    
+    <!-- Dark Mode Switcher -->
+    <button class="theme-toggle-btn" id="themeToggle" aria-label="테마 전환">
+      <span class="theme-icon">☀️</span> <span class="theme-text">라이트 모드</span>
+    </button>
+  </header>
+
+  <!-- Navigation Bar (Sticky Tabs) -->
+  <nav>
+    <div class="tabs-container">
+      <button class="tab-btn active" data-tab="greet" id="tabBtnGreet">👋 인사말</button>
+      <button class="tab-btn" data-tab="number" id="tabBtnNumber">🔢 숫자·전화번호</button>
+      <button class="tab-btn" data-tab="intro" id="tabBtnIntro">🙋 자기소개</button>
+      <button class="tab-btn" data-tab="hobby" id="tabBtnHobby">🎯 취미 묻기</button>
+      <button class="tab-btn" data-tab="quiz" id="tabBtnQuiz">📝 퀴즈</button>
+    </div>
+  </nav>
+
+  <!-- Main Workboard Area -->
+  <main>
+    
+    <!-- TAB 1: GREETINGS (인사말) -->
+    <section id="tab-greet" class="tab-content active" aria-labelledby="tabBtnGreet">
+      <h2 class="section-title">시간대별 인사말 <span class="badge">카드를 눌러 발음을 들어보세요</span></h2>
+      <div class="time-grid">
+        <!-- Morning Greeting -->
+        <div class="time-card morning" data-tts="おはようございます" data-meaning="안녕하세요 (아침)" data-note="아침 인사. 친한 사이에는 'おはよう(안녕)'라고 합니다.">
+          <div class="time-icon">🌅</div>
+          <div class="time-label">아침 인사</div>
+          <div class="jp-text">おはようございます</div>
+          <div class="kr-text">안녕하세요 (오전)</div>
+          <span class="time-range">🌅 오전 5시 ~ 10시</span>
+        </div>
+        <!-- Noon Greeting -->
+        <div class="time-card noon" data-tts="こんにちは" data-meaning="안녕하세요 (낮)" data-note="낮 인사. 주로 오전 11시부터 오후 5시 사이에 사용합니다.">
+          <div class="time-icon">☀️</div>
+          <div class="time-label">낮 인사</div>
+          <div class="jp-text">こんにちは</div>
+          <div class="kr-text">안녕하세요 (낮)</div>
+          <span class="time-range">☀️ 오전 11시 ~ 오후 5시</span>
+        </div>
+        <!-- Evening Greeting -->
+        <div class="time-card evening" data-tts="こんばんは" data-meaning="안녕하세요 (저녁)" data-note="저녁 인사. 해가 진 오후 5시 이후에 상냥하게 건넵니다.">
+          <div class="time-icon">🌙</div>
+          <div class="time-label">저녁 인사</div>
+          <div class="jp-text">こんばんは</div>
+          <div class="kr-text">안녕하세요 (저녁)</div>
+          <span class="time-range">🌙 오후 5시 이후</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">헤어질 때 인사말 <span class="badge">클릭하여 격식 확인</span></h2>
+      <div class="farewell-list">
+        <div class="farewell-card" data-tts="さようなら" data-meaning="안녕히 가세요 / 안녕히 계세요" data-note="오랫동안 보지 못하거나 격식을 갖출 때 쓰는 대표적인 헤어질 때 인사입니다.">
+          <span class="jp">さようなら <span class="speaker-icon">🔊</span></span>
+          <span class="kr">안녕히 가세요, 안녕히 계세요</span>
+          <span class="badge">격식체</span>
+        </div>
+        <div class="farewell-card" data-tts="じゃあね" data-meaning="그럼 안녕" data-note="친한 친구나 아랫사람에게 가볍게 헤어지며 쓰는 표현입니다.">
+          <span class="jp">じゃ아네 (じゃあね) <span class="speaker-icon">🔊</span></span>
+          <span class="kr">그럼 안녕, 잘 가</span>
+          <span class="badge">친근체</span>
+        </div>
+        <div class="farewell-card" data-tts="またあした" data-meaning="또 만나 / 내일 봐" data-note="'또'를 뜻하는 'また'와 '내일'을 뜻하는 'あした'가 결합된 친밀한 인사입니다.">
+          <span class="jp">またね / また あした <span class="speaker-icon">🔊</span></span>
+          <span class="kr">또 만나요 / 또 내일 봐요</span>
+          <span class="badge">친근체</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: NUMBERS & PHONE NUMBERS (숫자·전화번호) -->
+    <section id="tab-number" class="tab-content" aria-labelledby="tabBtnNumber">
+      <h2 class="section-title">기초 숫자 읽기 (1 ~ 10) <span class="badge">음운과 예외 발음을 학습해 보세요</span></h2>
+      <div class="number-grid" id="numGrid">
+        <!-- Rendered dynamically by Javascript -->
+      </div>
+      
+      <h2 class="section-title">전화번호 말하기 시뮬레이터 <span class="badge">숫자를 조합해 일본어로 들어보세요</span></h2>
+      <div class="phone-section">
+        <div class="phone-display" id="phoneDisplay">아래 번호 패드를 눌러서 읽을 번호를 조합하세요</div>
+        <div class="phone-input-row" id="phoneButtons">
+          <!-- Rendered dynamically by Javascript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SELF INTRODUCTION (자기소개) -->
+    <section id="tab-intro" class="tab-content" aria-labelledby="tabBtnIntro">
+      <h2 class="section-title">기본 자기소개 표현식 <span class="badge">문장의 핵심 구성을 클릭해보세요</span></h2>
+      <div class="intro-grid" id="introCards">
+        <!-- Rendered dynamically by Javascript -->
+      </div>
+      
+      <h2 class="section-title">역할별 국적 자기소개 연습 <span class="badge">캐릭터를 선택해 예시를 보세요</span></h2>
+      <div class="country-selectors">
+        <button class="country-btn" style="background:#e53935" onclick="setIntro('김소미','한국','韓国')">🇰🇷 김소미</button>
+        <button class="country-btn" style="background:#1565c0" onclick="setIntro('야마다 리코','일본','日本')">🇯🇵 야마다 리코</button>
+        <button class="country-btn" style="background:#2e7d32" onclick="setIntro('레오 스미스','미국','アメリカ')">🇺🇸 레오 스미스</button>
+        <button class="country-btn" style="background:#e65100" onclick="setIntro('왕판','중국','中国')">🇨🇳 왕판</button>
+      </div>
+      
+      <div class="dialog-box" id="introDialog">
+        <p style="color:var(--text-sub); text-align:center; font-size:14px; font-weight: 500;">
+          위의 캐릭터 카드를 클릭하면 해당하는 자기소개 대화와 음성 템플릿이 로드됩니다!
+        </p>
+      </div>
+    </section>
+
+    <!-- TAB 4: HOBBY (취미 묻기) -->
+    <section id="tab-hobby" class="tab-content" aria-labelledby="tabBtnHobby">
+      <h2 class="section-title">취미 묻고 대답하는 회화 <span class="badge">대화 상호작용</span></h2>
+      <div class="dialog-box">
+        <div class="dialog-row">
+          <span class="dialog-role role-a">A (질문)</span>
+          <div>
+            <div class="dialog-text" id="hobbyQuestion" style="cursor:pointer;" data-tts="しゅみは なんですか。">しゅみは なんですか。 <span class="speaker-icon">🔊</span></div>
+            <div class="dialog-kr">취미는 무엇입니까?</div>
+          </div>
+        </div>
+        <div class="dialog-row">
+          <span class="dialog-role role-b">B (대답)</span>
+          <div>
+            <div class="dialog-text" id="hobbyAnswer" style="color:var(--text-sub); font-style: italic;">← 아래의 취미 카드 목록 중 하나를 클릭하세요</div>
+            <div class="dialog-kr" id="hobbyAnswerKr"></div>
+          </div>
+        </div>
+      </div>
+      
+      <h2 class="section-title">인기 취미 어휘 사전 <span class="badge">취미를 선택해 대화를 완성하세요</span></h2>
+      <div class="hobby-grid" id="hobbyGrid">
+        <!-- Rendered dynamically by Javascript -->
+      </div>
+    </section>
+
+    <!-- TAB 5: QUIZ (퀴즈) -->
+    <section id="tab-quiz" class="tab-content" aria-labelledby="tabBtnQuiz">
+      <h2 class="section-title">인터랙티브 실력 평가 퀴즈 <span class="badge">지금까지 학습한 내용을 점검하세요</span></h2>
+      <div class="quiz-progress-bar-container">
+        <div class="quiz-progress-bar" id="quizBar"></div>
+      </div>
+      <div id="quizArea">
+        <!-- Rendered dynamically by Javascript -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Universal Native Dialog Modal (replacing custom overlay popup) -->
+  <dialog id="popup" closedby="any" aria-labelledby="popupJp">
+    <div class="dialog-body">
+      <div class="popup-jp" id="popupJp"></div>
+      <div class="popup-kr" id="popupKr"></div>
+      <div class="popup-note" id="popupNote"></div>
+      <div>
+        <button class="popup-close" id="popupPlaySpeech" style="background: var(--secondary); margin-right: 8px;">🔊 다시 듣기</button>
+        <button class="popup-close" onclick="closePopup()">확인</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- App Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
